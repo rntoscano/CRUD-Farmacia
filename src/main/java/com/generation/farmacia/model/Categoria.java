@@ -1,6 +1,10 @@
 package com.generation.farmacia.model;
 
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -20,6 +24,10 @@ public class Categoria {
     @NotBlank(message = "O atributo descricao é obrigatório")
     @Size(min = 5, max = 255, message = "A descricao deve ter entre 5 e 255 caracteres")
     private String descricao;
+    
+    @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
+    @JsonIgnoreProperties("categoria")
+    private List<Produto> produtos;
 
     public Long getId() {
         return id;
